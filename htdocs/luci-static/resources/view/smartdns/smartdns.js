@@ -524,7 +524,7 @@ function addServerOptions(s, owner) {
 var addressLine = /^\s*address\s+\/([^\/\s:#]+)\/([0-9a-fA-F.:,]+)\s*$/;
 
 function isAddressList(value) {
-	return value.split(',').every(function (ip) { return /^(\d{1,3}(\.\d{1,3}){3}|[0-9a-fA-F]*:[0-9a-fA-F:.]*)$/.test(ip) });
+	return value.split(',').every(function (ip) { return (/^(\d{1,3}(\.\d{1,3}){3}|[0-9a-fA-F]*:[0-9a-fA-F:.]*)$/).test(ip) });
 }
 
 // The "address /domain/ip" lines are rows of a table, every other line stays where it is.
@@ -689,7 +689,7 @@ function matchSummary(section_id, status, forwarding) {
 	var file, count, devices;
 
 	if (isForwarding(section_id)) {
-		count = forwarding.split('\n').filter(function (line) { return /^\s*[^#\s]/.test(line) }).length;
+		count = forwarding.split('\n').filter(function (line) { return (/^\s*[^#\s]/).test(line) }).length;
 		file = get('forwarding_domain_set_file');
 		return _('Domains: %s').format([count || (file ? null : 0), file && basename(file)].filter(function (v) { return v != null }).join(', '));
 	}
